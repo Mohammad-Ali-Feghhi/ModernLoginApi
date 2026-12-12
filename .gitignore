@@ -1,0 +1,24 @@
+# Build output
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local secrets and machine specific files
+.env
+.env.local
+*.log
+logs/
+
+# Local Maven repository when the machine default is unusable
+.m2repo/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db

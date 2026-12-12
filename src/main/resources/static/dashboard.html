@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#05070f">
+    <title>داشبورد | آرکا</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/dashboard.html">
+            <span class="brand-mark">آ</span>
+            <span>
+                <span class="brand-name">آرکا</span>
+                <span class="brand-sub">پلتفرم مدیریت هویت</span>
+            </span>
+        </a>
+
+        <nav class="nav-group" aria-label="منوی اصلی">
+            <span class="nav-label">فضای کاری</span>
+            <button class="nav-item active" data-view="overview" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="9" rx="2"/>
+                    <rect x="14" y="3" width="7" height="5" rx="2"/>
+                    <rect x="14" y="12" width="7" height="9" rx="2"/>
+                    <rect x="3" y="16" width="7" height="5" rx="2"/>
+                </svg>
+                <span>نمای کلی</span>
+            </button>
+            <button class="nav-item" data-view="users" id="navUsers" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>کاربران</span>
+                <span class="badge-count" id="navUserCount">۰</span>
+            </button>
+            <button class="nav-item" data-view="profile" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <span>پروفایل من</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-foot">
+            <div class="sidebar-user">
+                <span class="avatar" id="sideAvatar">؟</span>
+                <div class="meta">
+                    <strong id="sideName">در حال بارگذاری…</strong>
+                    <span id="sideRole">—</span>
+                </div>
+            </div>
+            <button class="btn btn-ghost" id="logoutBtn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="m16 17 5-5-5-5"/>
+                    <path d="M21 12H9"/>
+                </svg>
+                <span>خروج از حساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="main-col">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">نمای کلی</h1>
+                <p class="sub" id="pageSub">خوش آمدید</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="chip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4.5" width="18" height="16" rx="3"/>
+                        <path d="M8 2.5v4M16 2.5v4M3 10h18"/>
+                    </svg>
+                    <span id="todayDate">—</span>
+                </span>
+                <span class="chip" id="roleChip"><span class="dot"></span>—</span>
+            </div>
+        </header>
+
+        <!-- overview -->
+        <section class="view active" id="view-overview" aria-labelledby="pageTitle">
+            <div class="stats-grid" id="statsGrid" aria-busy="true">
+                <div class="stat-card"><div class="skeleton" style="height:12px;width:40%"></div>
+                    <div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+                <div class="stat-card"><div class="skeleton" style="height:12px;width:40%"></div>
+                    <div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+                <div class="stat-card"><div class="skeleton" style="height:12px;width:40%"></div>
+                    <div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+                <div class="stat-card"><div class="skeleton" style="height:12px;width:40%"></div>
+                    <div class="skeleton" style="height:26px;width:55%;margin-top:12px"></div></div>
+            </div>
+
+            <div class="panel" id="recentPanel">
+                <div class="panel-head">
+                    <div>
+                        <h2>آخرین کاربران</h2>
+                        <p class="sub">تازه‌ترین حساب‌های ساخته‌شده</p>
+                    </div>
+                    <button class="btn btn-ghost" type="button" id="seeAllBtn">
+                        <span>مشاهده همه</span>
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="users">
+                            <thead>
+                            <tr>
+                                <th>کاربر</th>
+                                <th>ایمیل</th>
+                                <th>نقش</th>
+                                <th>وضعیت</th>
+                                <th>تاریخ عضویت</th>
+                            </tr>
+                            </thead>
+                            <tbody id="recentBody">
+                            <tr>
+                                <td colspan="5">
+                                    <div class="loading-row"><span class="spinner-lg"></span>در حال بارگذاری…</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="welcomePanel" hidden>
+                <div class="panel-head">
+                    <div>
+                        <h2>حساب شما</h2>
+                        <p class="sub">دسترسی مدیریت کاربران فقط برای مدیران فعال است.</p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="welcomeBody"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- users -->
+        <section class="view" id="view-users" aria-labelledby="pageTitle">
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>مدیریت کاربران</h2>
+                        <p class="sub">جستجو، ویرایش، فعال/غیرفعال و حذف حساب‌ها</p>
+                    </div>
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m20 20-3.2-3.2"/>
+                            </svg>
+                            <input type="search" id="searchInput" placeholder="جستجوی نام، نام کاربری یا ایمیل"
+                                   aria-label="جستجوی کاربران">
+                        </div>
+                        <button class="btn btn-primary" id="addUserBtn" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+                            <span>کاربر جدید</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <table class="users">
+                            <thead>
+                            <tr>
+                                <th>کاربر</th>
+                                <th>ایمیل</th>
+                                <th>نقش</th>
+                                <th>وضعیت</th>
+                                <th>تاریخ عضویت</th>
+                                <th style="text-align:left">عملیات</th>
+                            </tr>
+                            </thead>
+                            <tbody id="usersBody">
+                            <tr>
+                                <td colspan="6">
+                                    <div class="loading-row"><span class="spinner-lg"></span>در حال بارگذاری…</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pager">
+                        <span class="info" id="pagerInfo">—</span>
+                        <div class="pager-buttons" id="pagerButtons"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- profile -->
+        <section class="view" id="view-profile" aria-labelledby="pageTitle">
+            <div class="profile-grid">
+                <div class="panel profile-card">
+                    <span class="avatar lg" id="profileAvatar">؟</span>
+                    <h3 id="profileName">—</h3>
+                    <span class="handle" id="profileHandle">—</span>
+                    <span class="mail" id="profileMail">—</span>
+                    <div class="profile-meta">
+                        <div><span>نقش</span><b id="profileRole">—</b></div>
+                        <div><span>وضعیت</span><b id="profileStatus">—</b></div>
+                        <div><span>عضویت</span><b id="profileJoined">—</b></div>
+                        <div><span>آخرین به‌روزرسانی</span><b id="profileUpdated">—</b></div>
+                    </div>
+                </div>
+
+                <div class="panel form-card">
+                    <h2 style="font-size:16px;margin-bottom:4px">ویرایش پروفایل</h2>
+                    <p class="sub" style="font-size:12px;color:var(--muted);margin-bottom:16px">
+                        برای تغییر گذرواژه، فیلد آن را پر کنید؛ در غیر این صورت خالی بگذارید.
+                    </p>
+
+                    <form id="profileForm" novalidate>
+                        <div id="profileAlert" hidden></div>
+                        <div class="form-grid-2" style="margin-top:14px">
+                            <div class="field">
+                                <label class="field-label" for="pFirstName">نام</label>
+                                <div class="control"><input id="pFirstName" required></div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="pLastName">نام خانوادگی</label>
+                                <div class="control"><input id="pLastName" required></div>
+                            </div>
+                        </div>
+                        <div class="form-grid-2" style="margin-top:14px">
+                            <div class="field">
+                                <label class="field-label" for="pUserName">نام کاربری</label>
+                                <div class="control"><input id="pUserName" data-latin required></div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="pEmail">ایمیل</label>
+                                <div class="control"><input id="pEmail" type="email" data-latin required></div>
+                            </div>
+                        </div>
+                        <div class="field" style="margin-top:14px">
+                            <label class="field-label" for="pPassword">گذرواژه جدید <span class="optional">(اختیاری)</span></label>
+                            <div class="control"><input id="pPassword" type="password" autocomplete="new-password"
+                                                        placeholder="حداقل ۸ نویسه شامل حرف و رقم"></div>
+                            <span class="field-hint">گذرواژه باید حداقل ۸ نویسه و شامل حرف و رقم باشد.</span>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit" id="saveProfileBtn">
+                                <span>ذخیره تغییرات</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- create / edit user -->
+<dialog class="modal" id="userDialog">
+    <form class="modal-card" id="userForm" method="dialog" novalidate>
+        <div class="modal-head">
+            <div>
+                <h2 id="userDialogTitle">کاربر جدید</h2>
+                <p id="userDialogSub">اطلاعات کاربر را وارد کنید.</p>
+            </div>
+            <button class="close-x" type="button" data-close-dialog aria-label="بستن">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div id="userAlert" hidden></div>
+            <div class="form-grid-2">
+                <div class="field">
+                    <label class="field-label" for="uFirstName">نام</label>
+                    <div class="control"><input id="uFirstName" required></div>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="uLastName">نام خانوادگی</label>
+                    <div class="control"><input id="uLastName" required></div>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="field">
+                    <label class="field-label" for="uUserName">نام کاربری</label>
+                    <div class="control"><input id="uUserName" data-latin required></div>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="uEmail">ایمیل</label>
+                    <div class="control"><input id="uEmail" type="email" data-latin required></div>
+                </div>
+            </div>
+            <div class="field">
+                <label class="field-label" for="uPassword" id="uPasswordLabel">گذرواژه</label>
+                <div class="control"><input id="uPassword" type="password" autocomplete="new-password"
+                                            placeholder="حداقل ۸ نویسه شامل حرف و رقم"></div>
+                <span class="field-hint">گذرواژه باید حداقل ۸ نویسه و شامل حرف و رقم باشد.</span>
+            </div>
+            <div class="form-grid-2" id="userAdminFields" hidden>
+                <div class="field">
+                    <label class="field-label" for="uRole">نقش</label>
+                    <div class="control">
+                        <select id="uRole">
+                            <option value="USER">کاربر</option>
+                            <option value="ADMIN">مدیر</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="uEnabled">وضعیت حساب</label>
+                    <div class="control" style="padding-inline:14px">
+                        <label class="check" style="inline-size:100%">
+                            <input type="checkbox" id="uEnabled" checked>
+                            <span>حساب فعال باشد</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" data-close-dialog>انصراف</button>
+            <button class="btn btn-primary" type="submit" id="saveUserBtn">
+                <span>ذخیره</span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<!-- delete confirmation -->
+<dialog class="modal small" id="deleteDialog">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div>
+                <h2>حذف کاربر</h2>
+                <p>این عمل قابل بازگشت نیست.</p>
+            </div>
+            <button class="close-x" type="button" data-close-dialog aria-label="بستن">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:13.5px;color:var(--text-soft);line-height:2">
+                آیا از حذف حساب <b id="deleteName">—</b> مطمئن هستید؟
+            </p>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" data-close-dialog>انصراف</button>
+            <button class="btn btn-danger" type="button" id="confirmDeleteBtn">حذف کاربر</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

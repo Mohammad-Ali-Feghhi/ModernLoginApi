@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#05070f">
+    <title>ورود | آرکا</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="auth-shell">
+    <section class="auth-visual" aria-label="معرفی آرکا">
+        <img src="/img/hero-3d.webp" alt="ترکیب سه‌بعدی شیشه‌ای در پس‌زمینه تیره" fetchpriority="high">
+
+        <div class="float-card" aria-hidden="true">
+            <div class="row">
+                <div class="avatar-stack"><span>م</span><span>س</span><span>ع</span></div>
+                <span>۳ نقش فعال</span>
+            </div>
+            <div class="row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ef3d9" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <span>دسترسی‌ها با رمزنگاری BCrypt</span>
+            </div>
+        </div>
+
+        <div class="visual-inner">
+            <div class="visual-top">
+                <span class="brand">
+                    <span class="brand-mark">آ</span>
+                    <span>
+                        <span class="brand-name">آرکا</span>
+                        <span class="brand-sub">پلتفرم مدیریت هویت</span>
+                    </span>
+                </span>
+                <span class="visual-pill"><span class="dot"></span>سرور فعال</span>
+            </div>
+
+            <div class="visual-copy">
+                <span class="eyebrow">✦ تجربه‌ای تازه از ورود امن</span>
+                <h2>فضای کاری آرام، دقیق و امن برای مدیریت کاربران</h2>
+                <p>
+                    آرکا ورود، نقش‌ها و دسترسی‌ها را در یک محیط شیشه‌ای و روان کنار هم می‌آورد؛
+                    ساخته‌شده برای تیم‌هایی که به جزئیات اهمیت می‌دهند.
+                </p>
+                <div class="visual-metrics">
+                    <div class="metric-chip">
+                        <span class="metric-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                            </svg>
+                        </span>
+                        <span><strong>رمزنگاری</strong><span>BCrypt با ضریب ۱۲</span></span>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="metric-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            </svg>
+                        </span>
+                        <span><strong>نقش‌محور</strong><span>مدیر و کاربر</span></span>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="metric-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 3v18h18"/>
+                                <path d="m7 15 4-4 3 3 5-6"/>
+                            </svg>
+                        </span>
+                        <span><strong>گزارش زنده</strong><span>آمار در لحظه</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="loginTitle">
+        <div class="auth-head">
+            <span class="eyebrow" style="font-size:12px;color:var(--muted)">خوش بازگشتید</span>
+            <h1 id="loginTitle">ورود به حساب کاربری</h1>
+            <p>برای ادامه، نام کاربری و گذرواژه خود را وارد کنید.</p>
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+            <div id="formAlert" hidden></div>
+
+            <div class="field" data-field="userName">
+                <label class="field-label" for="userName">نام کاربری</label>
+                <div class="control">
+                    <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <input id="userName" name="userName" type="text" autocomplete="username"
+                           placeholder="مثلاً admin" data-latin required autofocus>
+                </div>
+                <span class="field-hint" data-hint>نام کاربری را وارد کنید.</span>
+            </div>
+
+            <div class="field" data-field="password">
+                <label class="field-label" for="password">گذرواژه</label>
+                <div class="control">
+                    <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="10" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <input id="password" name="password" type="password" autocomplete="current-password"
+                           placeholder="گذرواژه خود را وارد کنید" required>
+                    <button type="button" class="toggle-pass" id="togglePassword" aria-label="نمایش گذرواژه"
+                            aria-pressed="false">
+                        <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                             style="display:none">
+                            <path d="m3 3 18 18"/>
+                            <path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.5 0 10 6 10 6a18 18 0 0 1-3 3.6"/>
+                            <path d="M6.6 6.6C3.7 8.6 2 12 2 12s3.5 6 10 6a11 11 0 0 0 4.4-.9"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="field-hint" data-hint>گذرواژه را وارد کنید.</span>
+            </div>
+
+            <div class="row-split">
+                <label class="check">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <span>مرا به خاطر بسپار</span>
+                </label>
+                <span style="font-size:12px;color:var(--muted)">گذرواژه را فراموش کردید؟ با مدیر سیستم تماس بگیرید.</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="loginButton">
+                <span>ورود به فضای کاری</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="m12 19-7-7 7-7"/>
+                </svg>
+            </button>
+        </form>
+
+        <div class="auth-foot">
+            <span>حساب کاربری ندارید؟</span>
+            <a class="link" href="/register.html">ساخت حساب جدید</a>
+        </div>
+
+        <div class="divider">اتصال امن</div>
+        <p style="font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9">
+            نشست شما با کوکی محافظت‌شده و توکن CSRF نگهداری می‌شود. گذرواژه‌ها هرگز به‌صورت متن ساده ذخیره نمی‌شوند.
+        </p>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

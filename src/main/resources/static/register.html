@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#05070f">
+    <title>ساخت حساب | آرکا</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="auth-shell">
+    <section class="auth-visual" aria-label="معرفی آرکا">
+        <img src="/img/hero-3d.webp" alt="ترکیب سه‌بعدی شیشه‌ای در پس‌زمینه تیره">
+
+        <div class="float-card" aria-hidden="true">
+            <div class="row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd79a" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 4 6v6c0 5 8 10 8 10s8-5 8-10V6Z"/>
+                </svg>
+                <span>حساب شما در چند ثانیه ساخته می‌شود</span>
+            </div>
+            <div class="row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ef3d9" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <span>اعتبارسنجی در سمت سرور</span>
+            </div>
+        </div>
+
+        <div class="visual-inner">
+            <div class="visual-top">
+                <span class="brand">
+                    <span class="brand-mark">آ</span>
+                    <span>
+                        <span class="brand-name">آرکا</span>
+                        <span class="brand-sub">پلتفرم مدیریت هویت</span>
+                    </span>
+                </span>
+                <span class="visual-pill"><span class="dot"></span>ثبت‌نام باز</span>
+            </div>
+
+            <div class="visual-copy">
+                <span class="eyebrow">✦ شروع یک تجربه تازه</span>
+                <h2>حساب خود را بسازید و به فضای کاری بپیوندید</h2>
+                <p>
+                    فقط چند فیلد تا داشبورد شخصی شما فاصله است. اطلاعات شما با استانداردهای امنیتی
+                    مدرن نگهداری می‌شود.
+                </p>
+                <div class="visual-metrics">
+                    <div class="metric-chip">
+                        <span class="metric-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+                        </span>
+                        <span><strong>سریع</strong><span>کمتر از یک دقیقه</span></span>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="metric-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                            </svg>
+                        </span>
+                        <span><strong>امن</strong><span>گذرواژه رمزنگاری‌شده</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="registerTitle">
+        <div class="auth-head">
+            <span style="font-size:12px;color:var(--muted)">اولین قدم</span>
+            <h1 id="registerTitle">ساخت حساب کاربری</h1>
+            <p>اطلاعات زیر را کامل کنید. همه فیلدها الزامی هستند.</p>
+        </div>
+
+        <form class="auth-form" id="registerForm" novalidate>
+            <div id="formAlert" hidden></div>
+
+            <div class="form-grid">
+                <div class="field" data-field="firstName">
+                    <label class="field-label" for="firstName">نام</label>
+                    <div class="control">
+                        <input id="firstName" name="firstName" type="text" autocomplete="given-name"
+                               placeholder="مثلاً سارا" required>
+                    </div>
+                    <span class="field-hint" data-hint>نام را وارد کنید.</span>
+                </div>
+
+                <div class="field" data-field="lastName">
+                    <label class="field-label" for="lastName">نام خانوادگی</label>
+                    <div class="control">
+                        <input id="lastName" name="lastName" type="text" autocomplete="family-name"
+                               placeholder="مثلاً محمدی" required>
+                    </div>
+                    <span class="field-hint" data-hint>نام خانوادگی را وارد کنید.</span>
+                </div>
+            </div>
+
+            <div class="field" data-field="userName">
+                <label class="field-label" for="userName">نام کاربری</label>
+                <div class="control">
+                    <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <input id="userName" name="userName" type="text" autocomplete="username"
+                           placeholder="sara.mohammadi" data-latin required>
+                </div>
+                <span class="field-hint" data-hint>نام کاربری را وارد کنید.</span>
+            </div>
+
+            <div class="field" data-field="email">
+                <label class="field-label" for="email">ایمیل</label>
+                <div class="control">
+                    <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2.5" y="5" width="19" height="14" rx="3"/>
+                            <path d="m3 7 9 6 9-6"/>
+                        </svg>
+                    </span>
+                    <input id="email" name="email" type="email" autocomplete="email"
+                           placeholder="sara@example.com" data-latin required>
+                </div>
+                <span class="field-hint" data-hint>ایمیل را وارد کنید.</span>
+            </div>
+
+            <div class="form-grid">
+                <div class="field" data-field="password">
+                    <label class="field-label" for="password">گذرواژه</label>
+                    <div class="control">
+                        <span class="icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <input id="password" name="password" type="password" autocomplete="new-password"
+                               placeholder="حداقل ۸ نویسه" required>
+                        <button type="button" class="toggle-pass" data-toggle="password" aria-label="نمایش گذرواژه"
+                                aria-pressed="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="field-hint" data-hint>گذرواژه را وارد کنید.</span>
+                </div>
+
+                <div class="field" data-field="confirmPassword">
+                    <label class="field-label" for="confirmPassword">تکرار گذرواژه</label>
+                    <div class="control">
+                        <span class="icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password"
+                               placeholder="گذرواژه را تکرار کنید" required>
+                        <button type="button" class="toggle-pass" data-toggle="confirmPassword"
+                                aria-label="نمایش گذرواژه" aria-pressed="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="field-hint" data-hint>گذرواژه‌ها یکسان نیستند.</span>
+                </div>
+            </div>
+
+            <div class="strength" id="strength" data-score="0" aria-live="polite">
+                <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
+                <div class="strength-text">
+                    <span>قدرت گذرواژه</span>
+                    <b id="strengthLabel">—</b>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="registerButton">
+                <span>ساخت حساب و ورود</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="m12 19-7-7 7-7"/>
+                </svg>
+            </button>
+        </form>
+
+        <div class="auth-foot">
+            <span>قبلاً حساب ساخته‌اید؟</span>
+            <a class="link" href="/index.html">ورود به حساب</a>
+        </div>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/register.js"></script>
+</body>
+</html>
